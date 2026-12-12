@@ -1,8 +1,13 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use App\Models\Shop;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// cPanel Cron (every minute): php /home/USER/dokan-pos/artisan schedule:run
+Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->withoutOverlapping();
+Schedule::call(function () {
+    foreach (Shop::where('status', 'active')->cursor() as $shop) {
+        app(NotificationService::class)->scan($shop);
+    }
+})->dailyAt('08:00')->name('shop-notifications')->withoutOverlapping();
