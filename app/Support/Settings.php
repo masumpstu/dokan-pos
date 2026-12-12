@@ -22,6 +22,8 @@ class Settings
             'login_password' => '1',     // phone/email + password login
             'login_email' => '1',        // allow e-mail as login id
             'login_otp' => '1',          // OTP login via SMS
+            'login_email_otp' => '0',    // OTP login via e-mail (needs SMTP)
+            'mail_host' => '', 'mail_port' => '587', 'mail_username' => '', 'mail_password' => '', 'mail_encryption' => 'tls', 'mail_from' => '',
             'register_otp' => '1',       // require phone OTP on registration
             'allow_registration' => '1',
             'trial_days' => '14',
@@ -91,7 +93,7 @@ class Settings
     /** Keys only the super admin may change. */
     public static function platformKeys(): array
     {
-        return ['site_name', 'support_whatsapp', 'support_phone', 'login_password', 'login_email', 'login_otp', 'register_otp',
+        return ['site_name', 'support_whatsapp', 'support_phone', 'login_password', 'login_email', 'login_otp', 'login_email_otp', 'register_otp', 'mail_host', 'mail_port', 'mail_username', 'mail_password', 'mail_encryption', 'mail_from',
             'allow_registration', 'trial_days', 'sms_driver', 'sms_config', 'sms_price', 'payment_gateway', 'paygate_url',
             'paygate_secret', 'paygate_webhook_secret', 'custom_gateway', 'manual_payment_info', 'cron_token', 'training_videos'];
     }

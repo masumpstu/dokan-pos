@@ -26,10 +26,16 @@ class AuthController extends Controller
         return Settings::platform($key, '1') === '1';
     }
 
+    protected function emailOtpOn(): bool
+    {
+        return Settings::platform('login_email_otp', '0') === '1' && $this->on('login_email');
+    }
+
     public function showLogin()
     {
         return view('auth.login', [
-            'passwordOn' => $this->on('login_password'), 'emailOn' => $this->on('login_email'), 'otpOn' => $this->on('login_otp'),
+            'passwordOn' => $this->on('login_password'), 'emailOn' => $this->on('login_email'),
+            'otpOn' => $this->on('login_otp') || $this->emailOtpOn(), 'smsOtpOn' => $this->on('login_otp'), 'emailOtpOn' => $this->emailOtpOn(),
         ]);
     }
 
@@ -61,13 +67,23 @@ class AuthController extends Controller
 
     public function sendLoginOtp(Request $request)
     {
-        abort_unless($this->on('login_otp'), 403);
-        $data = $request->validate(['phone' => 'required|string|max:20']);
-        $phone = SmsService::normalize($data['phone']);
-        if (! User::where('phone', $phone)->exists()) {
-            return back()->withInput()->with('error', __('এই নম্বরে কোনো অ্যাকাউন্ট নেই।'));
+        $data = $request->validate(['phone' => 'required|string|max:150']);
+        if (str_contains($data['phone'], '@')) { // code by e-mail
+            abort_unless($this->emailOtpOn(), 403);
+            $phone = strtolower(trim($data['phone']));
+            if (! User::where('email', $phone)->exists()) {
+                return back()->withInput()->with('error', __('এই ইমেইলে কোনো অ্যাকাউন্ট নেই।'));
+            }
+            $err = $this->otp->sendEmail($phone, 'login');
+        } else {
+            abort_unless($this->on('login_otp'), 403);
+            $phone = SmsService::normalize($data['phone']);
+            if (! User::where('phone', $phone)->exists()) {
+                return back()->withInput()->with('error', __('এই নম্বরে কোনো অ্যাকাউন্ট নেই।'));
+            }
+            $err = $this->otp->send($phone, 'login');
         }
-        if ($err = $this->otp->send($phone, 'login')) {
+        if ($err) {
             return back()->withInput()->with('error', $err);
         }
         session(['otp_phone' => $phone]);
@@ -77,13 +93,13 @@ class AuthController extends Controller
 
     public function verifyLoginOtp(Request $request)
     {
-        abort_unless($this->on('login_otp'), 403);
+        abort_unless($this->on('login_otp') || $this->emailOtpOn(), 403);
         $data = $request->validate(['code' => 'required|string|max:10']);
         $phone = session('otp_phone');
         if (! $phone || ! $this->otp->verify($phone, 'login', $data['code'])) {
             return back()->with('error', __('কোড ভুল বা মেয়াদ শেষ।'));
         }
-        $user = User::where('phone', $phone)->firstOrFail();
+        $user = str_contains($phone, '@') ? User::where('email', $phone)->firstOrFail() : User::where('phone', $phone)->firstOrFail();
         session()->forget('otp_phone');
 
         return $this->finish($request, $user);
@@ -200,14 +216,23 @@ class AuthController extends Controller
             if (! $phone || ! $this->otp->verify($phone, 'reset', $data['code'])) {
                 return back()->with('error', __('কোড ভুল বা মেয়াদ শেষ।'));
             }
-            User::where('phone', $phone)->update(['password' => bcrypt($data['password'])]);
+            User::where(str_contains($phone, '@') ? 'email' : 'phone', $phone)->update(['password' => bcrypt($data['password'])]);
             session()->forget('reset_phone');
 
             return redirect()->route('login')->with('success', __('পাসওয়ার্ড বদলানো হয়েছে, এখন লগইন করুন।'));
         }
-        $phone = SmsService::normalize((string) $request->validate(['phone' => 'required|string'])['phone']);
-        if (User::where('phone', $phone)->exists() && ($err = $this->otp->send($phone, 'reset'))) {
-            return back()->with('error', $err);
+        $input = trim((string) $request->validate(['phone' => 'required|string|max:150'])['phone']);
+        if (str_contains($input, '@')) {
+            abort_unless($this->on('login_email'), 403);
+            $phone = strtolower($input);
+            if (User::where('email', $phone)->exists() && ($err = $this->otp->sendEmail($phone, 'reset'))) {
+                return back()->with('error', $err);
+            }
+        } else {
+            $phone = SmsService::normalize($input);
+            if (User::where('phone', $phone)->exists() && ($err = $this->otp->send($phone, 'reset'))) {
+                return back()->with('error', $err);
+            }
         }
         session(['reset_phone' => $phone]);
 

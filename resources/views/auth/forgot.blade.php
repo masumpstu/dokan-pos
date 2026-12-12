@@ -12,7 +12,7 @@
         </form>
     @else
         <form method="post" action="{{ route('password.forgot.store') }}" class="space-y-3">@csrf
-            <div><label class="label">{{ __('মোবাইল নম্বর') }}</label><input class="input" name="phone" inputmode="tel" required></div>
+            <div><label class="label">{{ \App\Support\Settings::platform('login_email') === '1' ? __('মোবাইল নম্বর বা ইমেইল') : __('মোবাইল নম্বর') }}</label><input class="input" name="phone" required></div>
             <button class="btn btn-dark w-full">{{ __('কোড পাঠান') }}</button>
         </form>
     @endif

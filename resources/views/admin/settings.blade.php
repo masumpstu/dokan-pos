@@ -11,9 +11,18 @@
 </div>
 <div class="space-y-4">
 <div class="card card-pad space-y-2"><h3 class="font-bold">{{ __('লগইন ও রেজিস্ট্রেশন') }}</h3>
-    @foreach(['login_password' => 'মোবাইল/ইমেইল + পাসওয়ার্ড দিয়ে লগইন', 'login_email' => 'ইমেইল দিয়ে লগইন চালু', 'login_otp' => 'ওটিপি (SMS) দিয়ে লগইন চালু', 'allow_registration' => 'নতুন দোকান রেজিস্ট্রেশন চালু', 'register_otp' => 'রেজিস্ট্রেশনে মোবাইল ওটিপি যাচাই বাধ্যতামূলক'] as $k => $l)
+    @foreach(['login_password' => 'মোবাইল/ইমেইল + পাসওয়ার্ড দিয়ে লগইন', 'login_email' => 'ইমেইল দিয়ে লগইন চালু', 'login_otp' => 'ওটিপি (SMS) দিয়ে লগইন চালু', 'login_email_otp' => 'ওটিপি (ইমেইল) দিয়ে লগইন চালু', 'allow_registration' => 'নতুন দোকান রেজিস্ট্রেশন চালু', 'register_otp' => 'রেজিস্ট্রেশনে মোবাইল ওটিপি যাচাই বাধ্যতামূলক'] as $k => $l)
         <label class="flex items-center justify-between gap-3 p-2 rounded-xl hover:bg-black/5"><span>{{ __($l) }}</span><input type="checkbox" class="w-5 h-5" name="{{ $k }}" value="1" @checked($s[$k] === '1')></label>@endforeach
     <p class="text-xs muted">{{ __('অন্তত একটি লগইন পদ্ধতি চালু রাখতে হবে। ওটিপির জন্য এসএমএস গেটওয়ে সেট করুন।') }}</p></div>
+<div class="card card-pad space-y-2"><h3 class="font-bold">{{ __('ইমেইল (SMTP) — ইমেইল ওটিপি ও পাসওয়ার্ড রিসেটের জন্য') }}</h3>
+    <div class="grid grid-cols-2 gap-2"><div><label class="label">SMTP host</label><input class="input" name="mail_host" value="{{ $s['mail_host'] }}" placeholder="mail.yourdomain.com"></div>
+    <div><label class="label">Port</label><input class="input" name="mail_port" value="{{ $s['mail_port'] }}"></div>
+    <div><label class="label">Username</label><input class="input" name="mail_username" value="{{ $s['mail_username'] }}"></div>
+    <div><label class="label">Password</label><input class="input" type="password" name="mail_password" placeholder="{{ $s['mail_password'] ? '•••••• '.__('সেভ করা আছে') : '' }}"></div>
+    <div><label class="label">Encryption</label><select class="input" name="mail_encryption">@foreach(['tls', 'ssl', 'none'] as $e)<option @selected($s['mail_encryption'] === $e)>{{ $e }}</option>@endforeach</select></div>
+    <div><label class="label">From</label><input class="input" name="mail_from" value="{{ $s['mail_from'] }}" placeholder="noreply@yourdomain.com"></div>
+    <div class="col-span-2"><label class="label">{{ __('টেস্ট ইমেইল পাঠান (ঐচ্ছিক)') }}</label><input class="input" type="email" name="test_email"></div></div>
+    <p class="text-xs muted">{{ __('cPanel → Email Accounts থেকে একটি ইমেইল তৈরি করে Connect Devices অংশের SMTP তথ্য দিন।') }}</p></div>
 <div class="card card-pad space-y-2 text-sm"><h3 class="font-bold text-base">{{ __('Cron (অটোমেটিক কাজ)') }}</h3>
     <p>{{ __('cPanel → Cron Jobs → প্রতি মিনিটে') }}:</p><pre class="p-2 rounded-lg bg-gray-900 text-gray-100 text-xs overflow-x-auto">{{ $php }} {{ base_path('artisan') }} schedule:run >> /dev/null 2>&1</pre>
     <p>{{ __('Cron না থাকলে বাইরের ফ্রি cron সার্ভিসে প্রতি মিনিটে এই URL দিন') }}:</p><input class="input text-xs" readonly value="{{ route('cron.run', $s['cron_token']) }}"></div>

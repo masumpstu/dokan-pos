@@ -139,13 +139,33 @@ class AdminController extends Controller
         $data = $request->validate(['site_name' => 'required|string|max:100', 'support_whatsapp' => 'nullable|string|max:20', 'support_phone' => 'nullable|string|max:20',
             'trial_days' => 'required|integer|min:0|max:365', 'sms_price' => 'required|numeric|min:0', 'manual_payment_info' => 'nullable|string|max:1000']);
         $flags = [];
-        foreach (['login_password', 'login_email', 'login_otp', 'register_otp', 'allow_registration'] as $f) {
+        $mail = $request->validate(['mail_host' => 'nullable|string|max:150', 'mail_port' => 'nullable|integer', 'mail_username' => 'nullable|string|max:150',
+            'mail_password' => 'nullable|string|max:255', 'mail_encryption' => 'nullable|in:tls,ssl,none', 'mail_from' => 'nullable|email']);
+        if (($mail['mail_password'] ?? '') === '') {
+            unset($mail['mail_password']);
+        }
+        Settings::set(array_map(fn ($v) => $v ?? '', $mail));
+        foreach (['login_password', 'login_email', 'login_otp', 'login_email_otp', 'register_otp', 'allow_registration'] as $f) {
             $flags[$f] = $request->boolean($f) ? '1' : '0';
         }
-        if ($flags['login_password'] === '0' && $flags['login_otp'] === '0') {
+        if ($flags['login_email_otp'] === '1' && ! ($mail['mail_host'] ?? Settings::platform('mail_host'))) {
+            return back()->with('error', __('ইমেইল ওটিপির জন্য আগে SMTP সেটিং দিন।'));
+        }
+        if ($flags['login_password'] === '0' && $flags['login_otp'] === '0' && $flags['login_email_otp'] === '0') {
             return back()->with('error', __('অন্তত একটি লগইন পদ্ধতি চালু রাখুন।'));
         }
         Settings::set($data + $flags);
+
+        if ($request->filled('test_email')) {
+            try {
+                \App\Providers\AppServiceProvider::applyMailSettings();
+                \Illuminate\Support\Facades\Mail::raw('Test e-mail / টেস্ট ইমেইল — '.Settings::platform('site_name'), fn ($m) => $m->to($request->test_email)->subject('Test'));
+
+                return back()->with('success', __('টেস্ট ইমেইল পাঠানো হয়েছে।'));
+            } catch (\Throwable $e) {
+                return back()->with('error', __('ইমেইল যায়নি').': '.$e->getMessage());
+            }
+        }
 
         return back()->with('success', __('সেটিংস সেভ হয়েছে।'));
     }

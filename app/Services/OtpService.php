@@ -35,9 +35,38 @@ class OtpService
         return $r['sent'] ? null : ($r['error'] ?? 'এসএমএস পাঠানো যায়নি');
     }
 
+    /** Same as send() but the code goes to an e-mail address (SMTP set by the super admin). */
+    public function sendEmail(string $email, string $purpose): ?string
+    {
+        $email = strtolower(trim($email));
+        $key = 'otp:'.$email;
+        if (RateLimiter::tooManyAttempts($key, 3)) {
+            return 'অনেকবার চেষ্টা হয়েছে। '.RateLimiter::availableIn($key).' সেকেন্ড পরে আবার চেষ্টা করুন।';
+        }
+        RateLimiter::hit($key, 300);
+        $len = config('dokan.otp.length', 6);
+        $code = str_pad((string) random_int(0, 10 ** $len - 1), $len, '0', STR_PAD_LEFT);
+        Otp::where('phone', $email)->where('purpose', $purpose)->whereNull('used_at')->delete();
+        Otp::create(['phone' => $email, 'purpose' => $purpose, 'code_hash' => Hash::make($code), 'expires_at' => now()->addMinutes(config('dokan.otp.ttl_minutes', 5))]);
+        $site = Settings::platform('site_name');
+        try {
+            \Illuminate\Support\Facades\Mail::raw("{$site}\n\nআপনার ভেরিফিকেশন কোড: {$code}\nYour verification code: {$code}\n\n৫ মিনিটের মধ্যে ব্যবহার করুন। কাউকে বলবেন না।",
+                fn ($m) => $m->to($email)->subject("{$site} — {$code}"));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return 'ইমেইল পাঠানো যায়নি। অ্যাডমিনকে SMTP সেটিং ঠিক করতে বলুন।';
+        }
+        if (app()->isLocal() || config('mail.default') === 'log') {
+            session()->flash('otp_debug', $code);
+        }
+
+        return null;
+    }
+
     public function verify(string $phone, string $purpose, string $code): bool
     {
-        $phone = SmsService::normalize($phone);
+        $phone = str_contains($phone, '@') ? strtolower(trim($phone)) : SmsService::normalize($phone);
         $otp = Otp::where('phone', $phone)->where('purpose', $purpose)->whereNull('used_at')->latest()->first();
         if (! $otp || $otp->expires_at->isPast() || $otp->attempts >= config('dokan.otp.max_attempts', 5)) {
             return false;

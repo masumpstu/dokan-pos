@@ -8,7 +8,7 @@
     @if($passwordOn && $otpOn)
         <div class="pill-tabs mb-4">
             <button type="button" :class="tab==='password'&&'active'" @click="tab='password'">{{ __('পাসওয়ার্ড') }}</button>
-            <button type="button" :class="tab==='otp'&&'active'" @click="tab='otp'">{{ __('ওটিপি (SMS)') }}</button>
+            <button type="button" :class="tab==='otp'&&'active'" @click="tab='otp'">{{ $smsOtpOn ? __('ওটিপি (SMS)') : __('ওটিপি (ইমেইল)') }}</button>
         </div>
     @endif
     @if($passwordOn)
@@ -27,15 +27,16 @@
     <div x-show="tab==='otp'" x-cloak>
         @if(session('otp_phone'))
             <form method="post" action="{{ route('login.otp.verify') }}" class="space-y-3">@csrf
-                <p class="text-sm">{{ __('কোড পাঠানো হয়েছে') }}: <b>{{ num(session('otp_phone')) }}</b></p>
+                <p class="text-sm">{{ __('কোড পাঠানো হয়েছে') }}: <b>{{ str_contains(session('otp_phone'), '@') ? session('otp_phone') : num(session('otp_phone')) }}</b></p>
                 <input class="input text-center text-2xl tracking-[.5em]" name="code" inputmode="numeric" maxlength="6" required autofocus>
                 <button class="btn btn-dark w-full">{{ __('যাচাই করে লগইন') }}</button>
             </form>
             <form method="post" action="{{ route('login.otp.send') }}" class="mt-2 text-center">@csrf<input type="hidden" name="phone" value="{{ session('otp_phone') }}"><button class="text-sm text-primary">{{ __('আবার কোড পাঠান') }}</button></form>
         @else
             <form method="post" action="{{ route('login.otp.send') }}" class="space-y-3">@csrf
-                <div><label class="label">{{ __('মোবাইল নম্বর') }}</label><input class="input" name="phone" inputmode="tel" value="{{ old('phone') }}" required placeholder="01XXXXXXXXX"></div>
+                <div><label class="label">{{ $smsOtpOn && $emailOtpOn ? __('মোবাইল নম্বর বা ইমেইল') : ($emailOtpOn ? __('ইমেইল') : __('মোবাইল নম্বর')) }}</label><input class="input" name="phone" value="{{ old('phone') }}" required placeholder="{{ $smsOtpOn ? '01XXXXXXXXX' : 'you@example.com' }}"></div>
                 <button class="btn btn-dark w-full">{{ __('কোড পাঠান') }}</button>
+                <p class="text-xs muted">{{ $emailOtpOn && $smsOtpOn ? __('মোবাইল দিলে এসএমএস-এ, ইমেইল দিলে ইমেইলে কোড যাবে।') : '' }}</p>
             </form>
         @endif
     </div>
