@@ -1,0 +1,13 @@
+# cPanel: the whole project can sit in public_html. Every request goes to the "public" folder;
+# .env, vendor, storage and the source code stay hidden.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|artisan|storage|vendor|database|app|config|routes|resources|bootstrap|tests)(/|$) - [F,L,NC]
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

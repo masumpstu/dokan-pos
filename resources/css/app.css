@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import '@fontsource/tiro-bangla/400.css';
+@import '@fontsource/hind-siliguri/400.css';
+@import '@fontsource/hind-siliguri/600.css';
+@import '@fontsource/noto-sans-bengali/400.css';
+@import '@fontsource/noto-sans-bengali/600.css';
+@import '@fontsource/baloo-da-2/400.css';
+@import '@fontsource/baloo-da-2/600.css';
+@import '@fontsource/anek-bangla/400.css';
+@import '@fontsource/anek-bangla/600.css';
+
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+@source '../../app/**/*.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: var(--font-body), 'Tiro Bangla', ui-sans-serif, system-ui, sans-serif;
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-surface: var(--surface);
+    --color-page: var(--bg);
+    --color-ink: var(--text);
+}
+
+/* Theme variables are printed by partials/theme.blade.php from the shop's settings. */
+:root {
+    --primary: #2563eb; --secondary: #16a34a; --bg: #f6f4ef; --surface: #fff; --text: #1f2933;
+    --font-heading: 'Tiro Bangla'; --font-body: 'Tiro Bangla'; --fs-desktop: 16px; --fs-mobile: 15px; --lh: 1.75; --radius: 14px;
+    --scale: 1; --line: #e7e3da; --muted: #6b7280;
+}
+.dark { --bg: #111418; --surface: #1a1f26; --text: #e6e8eb; --line: #2b323c; --muted: #9aa3ad; }
+
+html { font-size: calc(var(--fs-mobile) * var(--scale)); }
+@media (min-width: 768px) { html { font-size: calc(var(--fs-desktop) * var(--scale)); } }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body), 'Tiro Bangla', system-ui, sans-serif; line-height: var(--lh); }
+h1, h2, h3, h4, .font-heading { font-family: var(--font-heading), 'Tiro Bangla', serif; line-height: 1.45; }
+[x-cloak] { display: none !important; }
+
+@layer components {
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgb(16 24 40 / .04), 0 4px 14px rgb(16 24 40 / .04); }
+    .card-pad { @apply p-4 md:p-5; }
+    .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 font-semibold transition select-none whitespace-nowrap; border-radius: calc(var(--radius) - 4px); }
+    .btn:disabled { @apply opacity-50 cursor-not-allowed; }
+    .btn-dark { @apply bg-gray-900 text-white hover:bg-black dark:bg-white dark:text-gray-900; }
+    .btn-primary { background: var(--primary); @apply text-white hover:opacity-90; }
+    .btn-green { @apply bg-emerald-600 text-white hover:bg-emerald-700; }
+    .btn-red { @apply bg-rose-600 text-white hover:bg-rose-700; }
+    .btn-light { background: var(--surface); border: 1px solid var(--line); @apply hover:bg-gray-50 dark:hover:bg-white/5; }
+    .btn-sm { @apply px-3 py-1 text-sm; }
+    .input { @apply w-full px-3 py-2 outline-none transition; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); }
+    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+    .label { @apply block text-sm font-semibold mb-1; color: var(--muted); }
+    .muted { color: var(--muted); }
+    .pill-tabs { @apply inline-flex flex-wrap gap-1 p-1 rounded-full; background: color-mix(in srgb, var(--text) 6%, transparent); }
+    .pill-tabs > * { @apply px-3 py-1 rounded-full text-sm font-semibold; color: var(--muted); }
+    .pill-tabs > .active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
+    .badge { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold; }
+    .badge-green { @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300; }
+    .badge-red { @apply bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300; }
+    .badge-blue { @apply bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300; }
+    .badge-gray { @apply bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300; }
+    .badge-amber { @apply bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300; }
+    .tbl { @apply w-full text-sm; }
+    .tbl th { @apply text-left font-semibold px-3 py-2 whitespace-nowrap; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .tbl td { @apply px-3 py-2 align-top; border-bottom: 1px solid var(--line); }
+    .tbl tbody tr:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+    .text-income { @apply text-emerald-600 dark:text-emerald-400; }
+    .text-due { @apply text-rose-600 dark:text-rose-400; }
+    .text-purchase { @apply text-blue-600 dark:text-blue-400; }
+    .skeleton { @apply animate-pulse rounded; background: color-mix(in srgb, var(--text) 10%, transparent); }
+    .nav-item { @apply flex items-center gap-3 px-3 py-2 rounded-xl text-[0.95rem] font-medium transition; }
+    .nav-item:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+    .nav-item.active { background: color-mix(in srgb, var(--text) 9%, transparent); @apply font-bold; }
+    .ico { @apply inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 text-white shadow-sm; }
+    .stat { @apply block p-4 md:p-5 hover:-translate-y-0.5 hover:shadow-md transition; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .page-enter { animation: pageIn .25s ease-out; }
+}
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* "Mobile view" toggle: preview the phone layout on a desktop screen */
+.mobile-preview #main-wrap { max-width: 420px; margin-inline: auto; border-inline: 1px solid var(--line); }
+.mobile-preview #sidebar { display: none; }
+
+@media print {
+    .no-print, header, #sidebar { display: none !important; }
+    body { background: #fff; }
+    #main-wrap { margin: 0 !important; padding: 0 !important; }
+}
