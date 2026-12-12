@@ -59,7 +59,9 @@ if (! function_exists('lakh_format')) {
 if (! function_exists('taka')) {
     function taka($amount, int $decimals = 2): string
     {
-        return setting('currency', '৳').num(lakh_format($amount, $decimals));
+        $a = (float) $amount;
+
+        return ($a < -0.004 ? '-' : '').setting('currency', '৳').num(lakh_format(abs($a), $decimals));
     }
 }
 

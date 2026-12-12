@@ -26,7 +26,7 @@ class ExpenseController extends Controller
         $kind = $this->kind($request);
         ExpenseCategory::ensureDefaults();
         [$from, $to] = Period::range($request);
-        $q = Expense::with(['category', 'contact'])->where('kind', $kind)->whereBetween('expense_date', [$from->toDateString(), $to->toDateString()]);
+        $q = Expense::with(['category', 'contact'])->where('kind', $kind)->whereBetween('expense_date', [$from->toDateString(), $to->toDateString().' 23:59:59']);
         if ($request->filled('category')) {
             $q->where('expense_category_id', $request->category);
         }
