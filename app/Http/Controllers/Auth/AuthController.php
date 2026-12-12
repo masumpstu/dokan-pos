@@ -91,7 +91,7 @@ class AuthController extends Controller
 
     protected function finish(Request $request, User $user)
     {
-        if (! $user->is_active) {
+        if ($user->is_active === false) {
             return back()->with('error', __('আপনার অ্যাকাউন্ট বন্ধ আছে।'));
         }
         Auth::login($user, $request->boolean('remember', true));

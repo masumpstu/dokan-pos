@@ -12,7 +12,7 @@ class ResolveShop
     public function handle(Request $request, Closure $next)
     {
         $user = $request->user();
-        if (! $user->is_active) {
+        if ($user->is_active === false) {
             auth()->logout();
 
             return redirect()->route('login')->with('error', 'আপনার অ্যাকাউন্ট বন্ধ আছে।');
