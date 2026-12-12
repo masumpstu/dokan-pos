@@ -61,7 +61,8 @@ class Menu
             ['admin.payments.index', 'পেমেন্ট ও টপ-আপ', 'wallet', 'bg-amber-500', 'admin.payments.*'],
             ['admin.sms.index', 'এসএমএস গেটওয়ে', 'chat', 'bg-cyan-600', 'admin.sms.*'],
             ['admin.gateway.index', 'পেমেন্ট গেটওয়ে', 'key', 'bg-violet-500', 'admin.gateway.*'],
-            ['admin.settings.index', 'গ্লোবাল সেটিং', 'cog', 'bg-gray-600', 'admin.settings.*'],
+            ['admin.settings.index', 'গ্লোবাল সেটিং ও লগইন', 'cog', 'bg-gray-600', 'admin.settings.*'],
+            ['admin.appearance', 'ফন্ট ও রং', 'palette', 'bg-purple-500', 'admin.appearance*'],
             ['admin.training.index', 'ট্রেনিং ভিডিও', 'play', 'bg-red-600', 'admin.training.*'],
         ], fn ($i) => Route::has($i[0])));
     }
