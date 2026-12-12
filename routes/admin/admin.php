@@ -25,3 +25,4 @@ Route::post('/appearance', [A::class, 'saveAppearance'])->name('appearance.save'
 Route::post('/appearance/reset', [A::class, 'resetAppearance'])->name('appearance.reset');
 Route::get('/gateway', [A::class, 'gateway'])->name('gateway.index');
 Route::post('/gateway', [A::class, 'saveGateway'])->name('gateway.save');
+Route::post('/settings/migrate', [A::class, 'migrate'])->name('settings.migrate');

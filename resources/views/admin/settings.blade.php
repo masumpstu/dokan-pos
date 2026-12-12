@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @section('title', __('গ্লোবাল সেটিং'))
 @section('content')
-<x-page-header :title="__('গ্লোবাল সেটিং ও লগইন পদ্ধতি')"><form method="post" action="{{ route('admin.settings.cache') }}">@csrf<button class="btn btn-light">{{ __('ক্যাশ পরিষ্কার') }}</button></form></x-page-header>
+<x-page-header :title="__('গ্লোবাল সেটিং ও লগইন পদ্ধতি')">
+    <form method="post" action="{{ route('admin.settings.migrate') }}" data-confirm="{{ __('নতুন ভার্সন আপলোডের পর ডাটাবেস আপডেট করবেন?') }}">@csrf<button class="btn btn-light">{{ __('ডাটাবেস আপডেট') }}</button></form>
+    <form method="post" action="{{ route('admin.settings.cache') }}">@csrf<button class="btn btn-light">{{ __('ক্যাশ পরিষ্কার') }}</button></form></x-page-header>
 <form method="post" action="{{ route('admin.settings.save') }}" class="grid lg:grid-cols-2 gap-4">@csrf
 <div class="card card-pad space-y-3"><h3 class="font-bold">{{ __('সাধারণ') }}</h3>
     <div><label class="label">{{ __('সফটওয়্যারের নাম') }}</label><input class="input" name="site_name" value="{{ $s['site_name'] }}" required></div>

@@ -243,6 +243,22 @@ class AdminController extends Controller
         return back()->with('success', __('পেমেন্ট গেটওয়ে সেভ হয়েছে।'));
     }
 
+    /** After uploading a new version: run pending migrations without Terminal. */
+    public function migrate()
+    {
+        @set_time_limit(300);
+        try {
+            Artisan::call('migrate', ['--force' => true]);
+            \App\Services\ShopService::syncPermissions();
+            Artisan::call('view:clear');
+            $out = trim(Artisan::output());
+        } catch (\Throwable $e) {
+            return back()->with('error', __('ডাটাবেস আপডেট ব্যর্থ').': '.$e->getMessage());
+        }
+
+        return back()->with('success', __('ডাটাবেস আপডেট হয়েছে।').' '.\Illuminate\Support\Str::limit(strip_tags($out), 300));
+    }
+
     public function clearCache()
     {
         foreach (['config:clear', 'view:clear', 'route:clear', 'cache:clear'] as $c) {

@@ -13,7 +13,7 @@ class InstallController extends Controller
     public function requirements(): array
     {
         $checks = ['PHP >= 8.3' => version_compare(PHP_VERSION, '8.3.0', '>=')];
-        foreach (['pdo_mysql', 'mbstring', 'openssl', 'tokenizer', 'xml', 'ctype', 'json', 'fileinfo', 'curl', 'gd', 'zip', 'bcmath', 'intl'] as $ext) {
+        foreach (['pdo_mysql', 'mbstring', 'openssl', 'tokenizer', 'xml', 'ctype', 'json', 'fileinfo', 'curl', 'gd', 'zip'] as $ext) {
             $checks['PHP extension: '.$ext] = extension_loaded($ext);
         }
         foreach (['storage', 'storage/framework', 'storage/framework/cache', 'storage/framework/sessions', 'storage/framework/views', 'storage/logs', 'bootstrap/cache', 'public/uploads'] as $p) {

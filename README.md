@@ -1,58 +1,76 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# দোকান হিসাব — Shop Accounting & POS (Laravel 13)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+বাংলাদেশের খুচরা ও পাইকারি দোকানের জন্য মাল্টি-টেন্যান্ট হিসাব ও POS সফটওয়্যার (হিসাবী দোকানের মতো)।
+বাংলা (ডিফল্ট) + ইংরেজি, মোবাইল-ফার্স্ট, PWA (ইনস্টল করা যায়, অফলাইনে বিক্রি করা যায়)।
+cPanel শেয়ার্ড হোস্টিংয়ে **Terminal ছাড়াই** চলে — ওয়েব ইনস্টলার, তৈরি `vendor` ও কম্পাইল করা CSS/JS সহ।
 
-## About Laravel
+**স্ট্যাক:** Laravel 13 · PHP 8.3+ (8.4/8.5 সাপোর্ট) · MySQL 8 / MariaDB 10.6+ · Blade + Alpine.js + Tailwind CSS v4 (Vite, build কমিট করা) · Chart.js ·
+mPDF (বাংলা যুক্তাক্ষর ঠিকভাবে) · Maatwebsite Excel · spatie/laravel-permission (দোকানভিত্তিক রোল) · html5-qrcode (ক্যামেরা স্ক্যান) · ডাটাবেস কিউ (Redis লাগে না)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## যা যা আছে
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| মডিউল | বিবরণ |
+|---|---|
+| ড্যাশবোর্ড | ক্যাশ ব্যালান্স, আজ/সপ্তাহ/মাস/বছর/সব সময়, বিক্রি-কেনা-খরচ-স্টক মূল্য-পাবো-দেবো কার্ড (ক্লিক করলে মডিউলে), কিনুন/বিক্রি/দ্রুত বিক্রি, বিক্রি বনাম কেনা চার্ট |
+| বিক্রি (POS) | সার্চ, বারকোড ইনপুট, ক্যামেরা স্ক্যানার, ক্যাটাগরি ফিল্টার, ভ্যারিয়েন্ট, খুচরা/পাইকারি দাম, পণ্যভিত্তিক ও মোট ছাড়, ভ্যাট, নগদ/বাকি/আংশিক/বিকাশ/নগদ/কার্ড, কাস্টমার বাছাই বা নতুন যোগ, স্টিকি বটম বার, থার্মাল ৫৮/৮০ মিমি ও A4 প্রিন্ট, SMS/WhatsApp-এ ইনভয়েস লিংক, **অফলাইন বিক্রি** (নেট এলে অটো সিঙ্ক, ডুপ্লিকেট হয় না) |
+| দ্রুত বিক্রি / কেনা | পণ্য ছাড়া শুধু টাকা; সাপ্লায়ার থেকে কেনা — স্টক ও ক্রয়মূল্য আপডেট, নতুন বিক্রয়মূল্য |
+| খাতা | বিক্রির খাতা, কেনার খাতা (তারিখ/কন্টাক্ট/পেমেন্ট ফিল্টার, দেখা/এডিট/ফেরত/ডিলিট), খরচের খাতা, অন্যান্য আয়, কর্মচারীর বেতন |
+| বাকির খাতা | মোট পাবো/দেবো, কন্টাক্টভিত্তিক রানিং ব্যালান্স, নতুন বাকি, দিয়েছি/পেয়েছি, হিস্টোরি, SMS তাগাদা (একজন/সবাই), প্রিন্ট/PDF স্টেটমেন্ট |
+| ক্যাশবক্স | ক্যাশ ইন/আউট, বিক্রি-কেনা-খরচ-বাকি আদায়-পরিশোধ থেকে অটো এন্ট্রি, ফিল্টার, মোট, পেজিনেশন |
+| পণ্য ও স্টক | ছবি, ক্যাটাগরি/সাব-ক্যাটাগরি, একক, ক্রয়/বিক্রয়/পাইকারি দাম, শুরুর স্টক, কম স্টক সতর্কতা, বারকোড (অটো + লেবেল প্রিন্ট), মেয়াদ, ওয়ারেন্টি, ভ্যারিয়েন্ট, Excel ইমপোর্ট/এক্সপোর্ট, PDF; স্টক হিস্টোরি, কারণসহ অ্যাডজাস্ট, কম স্টক তালিকা |
+| কন্টাক্ট | কাস্টমার, সাপ্লায়ার, কর্মচারী (ছবি, শুরুর ব্যালান্স), লেনদেন রিপোর্ট, বেতন |
+| রিপোর্ট | সারসংক্ষেপ (সামগ্রিক ব্যালান্সের সূত্রসহ), মোট লাভ, নিট লাভ; বিক্রি, কেনা, স্টক, পণ্য, শীর্ষ কাস্টমার, শীর্ষ কর্মী, লাভ-ক্ষতি, খরচ, সাপ্লায়ার, আয়, বাকি — PDF/Excel/প্রিন্ট |
+| এসএমএস | কাস্টমার/সাপ্লায়ার/কর্মচারী বাছাই (সব বাছাই), টেমপ্লেট, {name} {due} {shop}, ব্যালান্স, হিস্টোরি; গেটওয়ে: BulkSMSBD, Greenweb, Alpha (sms.net.bd), MiMSMS বা যেকোনো HTTP API |
+| অন্যান্য | টপ-আপ (SMS কেনা, মোবাইল রিচার্জ রেকর্ড), রিসাইকেল বিন (ফিরিয়ে আনলে স্টক/হিসাব আবার ঠিক হয়), মেয়াদোত্তীর্ণ ও ওয়ারেন্টি লুকআপ, নোটিফিকেশন, অ্যাপ ট্রেনিং ভিডিও |
+| অনলাইন শপ | প্রতিটি দোকানের স্টোরফ্রন্ট (`/s/দোকান`, সাবডোমেইন বা নিজস্ব ডোমেইন), লিংক কপি + QR, পরিসংখ্যান, পণ্য বাছাই/ফিচার্ড, অর্ডার (কনফার্ম → ইনভয়েস ও স্টক, ডেলিভারি → ক্যাশ, বাতিল → সব ফেরত), Steadfast/Pathao/RedX, প্রোমো কোড, পলিসি পেইজ, SEO, ৩টি থিম, ফ্রড চেক (ফোন নম্বরে অর্ডার হিস্টোরি) |
+| ইউজার ও রোল | মালিক, ম্যানেজার, সেলসম্যান, নিজের রোল — প্রতিটি মডিউলে দেখা/যোগ/এডিট/ডিলিট; ফোন নম্বর দিয়ে নতুন ইউজারকে অ্যাক্সেস |
+| সুপার অ্যাডমিন | দোকান, প্যাকেজ, পেমেন্ট অনুমোদন, SMS গেটওয়ে, পেমেন্ট গেটওয়ে, SMTP, লগইন পদ্ধতি চালু/বন্ধ, ট্রেনিং ভিডিও, প্ল্যাটফর্ম ডিজাইন |
+| পেমেন্ট গেটওয়ে | আপনার **PayGate** (বিকাশ/নগদ/Bangla QR/কার্ড) — REST + সই করা webhook + সার্ভার থেকে যাচাই; অথবা **কাস্টম REST API**; দোকান চাইলে নিজের গেটওয়ে দিতে পারে (অনলাইন অর্ডারের টাকা সরাসরি তার অ্যাকাউন্টে) |
+| লগইন | মোবাইল/ইমেইল + পাসওয়ার্ড, SMS OTP, ইমেইল OTP, রেজিস্ট্রেশনে OTP — প্রতিটি অ্যাডমিন থেকে চালু/বন্ধ |
+| ডিজাইন | Tiro Bangla ডিফল্ট, হেডিং ও লেখার আলাদা ফন্ট, নিজের ফন্ট আপলোড, ৬টি রেডি থিম + লোগোর রং থেকে অটো থিম, নিজের রং, লাইভ প্রিভিউ, ডিফল্টে ফেরা, মোবাইল/ডেস্কটপ আলাদা ফন্ট সাইজ, অ-/অ/অ+ বোতাম, লাইন-হাইট ১.৭৫, বাংলা/ইংরেজি সংখ্যা, বাংলা তারিখ ও ঐচ্ছিক বঙ্গাব্দ, ৳ ও লাখ-কোটি কমা, ডার্ক মোড, স্কেলিটন লোডার, পেইজ ট্রানজিশন, লোগো/ফেভিকন/হেডার ছবি, মোবাইল ভিউ টগল |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## cPanel-এ ইনস্টল (Terminal লাগবে না)
 
-## Learning Laravel
+1. GitHub-এ ব্রাঞ্চ **`cpanel`** বেছে **Code → Download ZIP**। এই ব্রাঞ্চে `vendor` ও `public/build` সহ সব আছে — composer/npm লাগবে না।
+   (`main` ব্রাঞ্চে শুধু সোর্স কোড।)
+2. cPanel → **MySQL Databases**: ডাটাবেস ও ইউজার বানিয়ে ইউজারকে **ALL PRIVILEGES** দিন।
+3. cPanel → **Select PHP Version**: **PHP 8.3 বা বেশি**। চালু রাখুন: `pdo_mysql, mbstring, openssl, curl, fileinfo, xml, ctype, tokenizer, gd, zip`।
+4. **File Manager** → `public_html` (বা সাবডোমেইনের ফোল্ডার)-এ zip আপলোড করে **Extract**। রুটের `.htaccess` সব রিকোয়েস্ট `public`-এ পাঠায়; `.env`, `vendor`, `storage` বাইরে থেকে দেখা যায় না। পারলে ডোমেইনের Document Root সরাসরি `.../public` দিন।
+5. `storage`, `bootstrap/cache`, `public/uploads` ফোল্ডারের Permission **775** (না হলে 755)।
+6. ব্রাউজারে `https://আপনার-ডোমেইন/install` খুলুন → রিকোয়ারমেন্ট ✓ হলে ডাটাবেস ও সুপার অ্যাডমিনের তথ্য দিন (চাইলে ডেমো ডাটা)। ইনস্টলার নিজেই `.env`, APP_KEY, টেবিল তৈরি করবে, তারপর `/install` বন্ধ হয়ে যাবে।
+7. cPanel → **Cron Jobs** → Once Per Minute:
+   ```
+   /usr/local/bin/php /home/CPANEL_USER/public_html/artisan schedule:run >> /dev/null 2>&1
+   ```
+   (সঠিক পাথ অ্যাডমিন → গ্লোবাল সেটিং পেইজে দেখানো আছে। Cron না থাকলে সেখানে দেওয়া **cron URL** বাইরের কোনো ফ্রি cron সার্ভিসে প্রতি মিনিটে দিন।)
+8. **SSL** চালু রাখুন (AutoSSL) — PWA, ক্যামেরা স্ক্যানার ও পেমেন্ট গেটওয়ের জন্য https লাগে।
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+ডেমো (ইনস্টলে ডেমো টিক দিলে): দোকান মালিক **01700000000 / 123456**, অনলাইন শপ `/s/karim-store`।
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### অনলাইন শপের সাবডোমেইন ও নিজস্ব ডোমেইন (ঐচ্ছিক)
+- সাবডোমেইন (`myshop.yourdomain.com`): cPanel → Subdomains-এ `*` (wildcard) সাবডোমেইন একই ফোল্ডারে দিন, DNS-এ `*` A রেকর্ড, তারপর `.env`-এ `STORE_ROOT_DOMAIN=yourdomain.com`।
+- দোকানের নিজস্ব ডোমেইন: ডোমেইনটি cPanel-এ Alias/Addon হিসেবে একই ফোল্ডারে যোগ করুন, `.env`-এ `STORE_CUSTOM_DOMAINS=true`, দোকান অনলাইন শপ সেটিংসে ডোমেইন লিখবে।
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### আপডেট
+`cpanel` ব্রাঞ্চের নতুন zip পুরোনোর উপর Extract করুন (`.env`, `storage`, `public/uploads` রেখে দিন)। নতুন টেবিল থাকলে লগইন করা সুপার অ্যাডমিন হিসেবে `/admin/settings` পেইজের **"ডাটাবেস আপডেট"** বোতাম চাপুন (Terminal লাগবে না)।
 
-## Agentic Development
+## SMS, ইমেইল ও পেমেন্ট সেটআপ
+- **SMS:** অ্যাডমিন → এসএমএস গেটওয়ে → প্রোভাইডার ও API key, টেস্ট নম্বর দিয়ে যাচাই। `log` মোডে কোনো SMS যায় না (টেস্টের জন্য OTP স্ক্রিনে দেখায়)।
+- **ইমেইল (SMTP):** অ্যাডমিন → গ্লোবাল সেটিং → SMTP (cPanel Email Accounts → Connect Devices-এর তথ্য)। ইমেইল OTP লগইন ও ইমেইলে পাসওয়ার্ড রিসেটের জন্য।
+- **পেমেন্ট গেটওয়ে:** অ্যাডমিন → পেমেন্ট গেটওয়ে → `PayGate` (URL + Secret key + Webhook secret) বা `কাস্টম API` (create URL, headers/body টেমপ্লেট, response path, verify URL)। webhook URL প্রতিটি পেমেন্টের সাথে অটো যায়। পেমেন্ট "পরিশোধিত" হয় শুধু গেটওয়ের API থেকে যাচাই করে, টাকার অংক মিলিয়ে।
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## লোকালি চালানো (ডেভেলপার)
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install && npm install && npm run build
+cp .env.example .env && php artisan key:generate     # DB_CONNECTION=sqlite দিলে database/database.sqlite বানান
+php artisan migrate --seed && touch storage/installed
+php artisan serve
+php artisan test      # টাকার হিসাব, স্টক/বাকি/ক্যাশ মিল, রিপোর্ট সূত্র, গেটওয়ে ও লগইন টেস্ট
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## হিসাবের নিয়ম (সংক্ষেপে)
+- লাইন মোট = পরিমাণ × দাম − লাইনের ছাড়; সাবটোটাল = লাইন মোটের যোগফল; মোট = সাবটোটাল − ছাড় + ভ্যাট + ডেলিভারি।
+- বাকির খাতা: ধনাত্মক = কন্টাক্টের কাছে **পাবো**, ঋণাত্মক = আমি **দেবো**; ব্যালান্স সবসময় এন্ট্রির যোগফল।
+- ইনভয়েস এডিট = আগের স্টক/বাকি/ক্যাশ উল্টে নতুনটা প্রয়োগ; ডিলিট = উল্টানো; রিসাইকেল বিন থেকে ফেরত = আবার প্রয়োগ।
+- সামগ্রিক ব্যালান্স = নগদ বিক্রি + বাকি আদায় + অন্যান্য আয় − নগদ কেনা − সাপ্লায়ারকে পরিশোধ − খরচ − ফেরত।
+- মোট লাভ = নিট বিক্রি − ভ্যাট/ডেলিভারি − বিক্রিত পণ্যের ক্রয়মূল্য; নিট লাভ = মোট লাভ + অন্যান্য আয় − খরচ।

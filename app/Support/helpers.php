@@ -24,7 +24,11 @@ if (! function_exists('numeral_mode')) {
     {
         $c = request()->cookie('numerals');
 
-        return in_array($c, ['bn', 'en'], true) ? $c : (string) setting('numerals', 'bn');
+        if (in_array($c, ['bn', 'en'], true)) {
+            return $c;
+        }
+
+        return app()->getLocale() === 'en' ? 'en' : (string) setting('numerals', 'bn');
     }
 }
 

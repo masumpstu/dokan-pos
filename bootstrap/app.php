@@ -4,6 +4,19 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
+// First run on cPanel (no Terminal): create .env from .env.example with a fresh APP_KEY so the web installer can start.
+(function () {
+    $base = dirname(__DIR__);
+    $env = $base.'/.env';
+    if (! file_exists($env) && file_exists($base.'/.env.example') && is_writable($base)) {
+        @copy($base.'/.env.example', $env);
+    }
+    if (is_file($env) && is_writable($env) && preg_match('/^APP_KEY=\s*$/m', (string) file_get_contents($env))) {
+        $key = 'base64:'.base64_encode(random_bytes(32));
+        @file_put_contents($env, preg_replace('/^APP_KEY=\s*$/m', 'APP_KEY='.$key, (string) file_get_contents($env), 1));
+    }
+})();
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
