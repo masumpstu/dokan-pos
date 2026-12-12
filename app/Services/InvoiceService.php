@@ -66,7 +66,7 @@ class InvoiceService
                 throw ValidationException::withMessages(['contact_id' => $type === 'purchase' ? __('বাকিতে কিনতে সাপ্লায়ার বাছাই করুন।') : __('বাকিতে বিক্রি করতে কাস্টমার বাছাই করুন।')]);
             }
 
-            $method = in_array($data['payment_type'] ?? 'cash', ['bkash', 'nagad', 'rocket', 'card', 'bank']) ? $data['payment_type'] : 'cash';
+            $method = in_array($data['payment_type'] ?? 'cash', ['bkash', 'nagad', 'rocket', 'card', 'bank', 'online']) ? $data['payment_type'] : 'cash';
             $attrs = [
                 'type' => $type, 'contact_id' => $contact?->id, 'customer_name' => $data['customer_name'] ?? null,
                 'customer_phone' => isset($data['customer_phone']) ? Sms\SmsService::normalize($data['customer_phone']) : null,

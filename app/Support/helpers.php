@@ -145,3 +145,13 @@ if (! function_exists('toEn')) {
         return is_string($v) ? str_replace(['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', ','], ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ''], trim($v)) : $v;
     }
 }
+
+if (! function_exists('store_url')) {
+    /** URL inside the current storefront (works for /s/slug, subdomain and custom domain). */
+    function store_url(string $path = ''): string
+    {
+        $base = app()->bound('store.base') ? app('store.base') : (shop()?->storeUrl() ?? url('/'));
+
+        return rtrim($base, '/').'/'.ltrim($path, '/');
+    }
+}

@@ -16,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
     {
         \Illuminate\Database\Eloquent\Relations\Relation::morphMap([
             'invoice' => \App\Models\Invoice::class, 'product' => \App\Models\Product::class, 'contact' => \App\Models\Contact::class,
-            'expense' => \App\Models\Expense::class, 'due_entry' => DueEntry::class,
+            'expense' => \App\Models\Expense::class, 'due_entry' => DueEntry::class, 'online_order' => \App\Models\OnlineOrder::class,
         ]);
         Route::model('entry', DueEntry::class);
         Route::model('txn', CashTransaction::class);
