@@ -40,8 +40,8 @@ class TopupController extends Controller
             'note' => 'nullable|string|max:255',
         ]);
         $amount = $data['type'] === 'sms' ? static::smsPackages()[$data['sms_count']] : (float) $data['amount'];
-        $topup = Topup::create($data + ['amount' => $amount, 'sms_count' => $data['sms_count'] ?? 0, 'status' => 'pending',
-            'gateway' => ($data['payment_method'] ?? '') === 'gateway' ? Settings::platform('payment_gateway') : 'manual', 'user_id' => auth()->id()]);
+        $topup = Topup::create(array_merge($data, ['amount' => $amount, 'sms_count' => $data['sms_count'] ?? 0, 'status' => 'pending',
+            'gateway' => ($data['payment_method'] ?? '') === 'gateway' ? Settings::platform('payment_gateway') : 'manual', 'user_id' => auth()->id()]));
         if (($data['payment_method'] ?? '') === 'gateway' && \Illuminate\Support\Facades\Route::has('payment.pay')) {
             return redirect()->route('payment.pay', ['topup' => $topup->id]);
         }

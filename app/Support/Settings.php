@@ -84,6 +84,7 @@ class Settings
             'store_whatsapp' => '',
             'store_map_embed' => '',
             'courier' => '{}',
+            'shop_gateway' => '{}',
         ];
     }
 

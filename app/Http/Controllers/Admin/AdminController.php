@@ -201,6 +201,28 @@ class AdminController extends Controller
         return back()->with('success', __('ডিফল্টে ফেরানো হয়েছে।'));
     }
 
+    public function gateway()
+    {
+        return view('admin.gateway', ['s' => Settings::all(null), 'custom' => Settings::json('custom_gateway'),
+            'payments' => \App\Models\GatewayPayment::with('shop')->latest()->paginate(25)]);
+    }
+
+    public function saveGateway(Request $request)
+    {
+        $data = $request->validate(['payment_gateway' => 'required|in:manual,paygate,custom', 'paygate_url' => 'nullable|url|max:255',
+            'paygate_secret' => 'nullable|string|max:255', 'paygate_webhook_secret' => 'nullable|string|max:255', 'custom' => 'nullable|array']);
+        $vals = collect($data)->except('custom')->all();
+        foreach (['paygate_secret', 'paygate_webhook_secret'] as $k) {
+            if (($vals[$k] ?? '') === '') {
+                unset($vals[$k]); // keep the saved secret when the field is left blank
+            }
+        }
+        $custom = array_merge(Settings::json('custom_gateway'), array_filter((array) ($data['custom'] ?? []), fn ($v) => $v !== null));
+        Settings::set($vals + ['custom_gateway' => $custom]);
+
+        return back()->with('success', __('পেমেন্ট গেটওয়ে সেভ হয়েছে।'));
+    }
+
     public function clearCache()
     {
         foreach (['config:clear', 'view:clear', 'route:clear', 'cache:clear'] as $c) {

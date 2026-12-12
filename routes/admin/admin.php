@@ -23,3 +23,5 @@ Route::post('/training', [A::class, 'saveTraining'])->name('training.save');
 Route::get('/appearance', [A::class, 'appearance'])->name('appearance');
 Route::post('/appearance', [A::class, 'saveAppearance'])->name('appearance.save');
 Route::post('/appearance/reset', [A::class, 'resetAppearance'])->name('appearance.reset');
+Route::get('/gateway', [A::class, 'gateway'])->name('gateway.index');
+Route::post('/gateway', [A::class, 'saveGateway'])->name('gateway.save');

@@ -85,7 +85,7 @@ class StorefrontController extends Controller
         $order = $svc->place($data, $request->ip());
         $url = store_url('order/'.$order->number);
         if (($data['payment_method'] ?? 'cod') === 'online' && \Illuminate\Support\Facades\Route::has('payment.order')) {
-            $url = route('payment.order', $order->id);
+            $url = route('payment.order', ['orderId' => $order->id]);
         }
 
         return response()->json(['ok' => true, 'redirect' => $url]);

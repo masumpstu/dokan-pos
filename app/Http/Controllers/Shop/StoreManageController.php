@@ -39,7 +39,7 @@ class StoreManageController extends Controller
 
     public function settings()
     {
-        return view('store.settings', ['s' => Settings::all(), 'courier' => app(CourierService::class)->config(), 'pages' => StorePage::get()->keyBy('slug')]);
+        return view('store.settings', ['gw' => Settings::json('shop_gateway'), 's' => Settings::all(), 'courier' => app(CourierService::class)->config(), 'pages' => StorePage::get()->keyBy('slug')]);
     }
 
     public function saveSettings(Request $request)
@@ -63,6 +63,19 @@ class StoreManageController extends Controller
         }
         if ($request->has('courier')) {
             $vals['courier'] = $request->input('courier');
+        }
+        if ($request->has('shop_gateway_driver')) {
+            $old = Settings::json('shop_gateway');
+            $g = ['driver' => $request->input('shop_gateway_driver'), 'url' => $request->input('shop_gateway_url', $old['url'] ?? '')];
+            foreach (['secret', 'webhook_secret'] as $k) {
+                $g[$k] = $request->filled('shop_gateway_'.$k) ? $request->input('shop_gateway_'.$k) : ($old[$k] ?? '');
+            }
+            $custom = array_filter((array) $request->input('shop_gateway_custom', []), fn ($v) => $v !== null);
+            if (empty($custom['webhook_secret'])) {
+                $custom['webhook_secret'] = $old['custom']['webhook_secret'] ?? '';
+            }
+            $g['custom'] = $custom;
+            $vals['shop_gateway'] = $g;
         }
         Settings::setShop($vals);
         if (! empty($data['slug']) && $data['slug'] !== $shop->slug) {

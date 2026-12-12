@@ -22,6 +22,11 @@
         <label class="flex gap-2 items-center"><input type="checkbox" name="store_cod" value="1" @checked($s['store_cod'] === '1')> {{ __('ক্যাশ অন ডেলিভারি') }}</label>
         <label class="flex gap-2 items-center"><input type="checkbox" name="store_online_payment" value="1" @checked($s['store_online_payment'] === '1')> {{ __('অনলাইন পেমেন্ট (পেমেন্ট গেটওয়ে)') }}</label>
     </div>
+    <div class="card card-pad space-y-3"><h3 class="font-bold">{{ __('দোকানের নিজস্ব পেমেন্ট গেটওয়ে (ঐচ্ছিক)') }}</h3>
+        <p class="text-xs muted">{{ __('দিলে অনলাইন অর্ডারের টাকা সরাসরি আপনার অ্যাকাউন্টে যাবে; না দিলে প্ল্যাটফর্মের গেটওয়ে ব্যবহার হবে।') }}</p>
+        @include('admin._gateway_form', ['drivers' => ['none' => 'প্ল্যাটফর্মের গেটওয়ে', 'paygate' => 'আমার PayGate', 'custom' => 'কাস্টম API'], 'driverName' => 'shop_gateway_driver',
+            'g' => ['driver' => $gw['driver'] ?? 'none'] + $gw, 'prefix' => ['url' => 'shop_gateway_url', 'secret' => 'shop_gateway_secret', 'webhook_secret' => 'shop_gateway_webhook_secret', 'custom' => 'shop_gateway_custom']])
+    </div>
     <div class="card card-pad space-y-3"><h3 class="font-bold">{{ __('ডেলিভারি পার্টনার') }}</h3>
         @foreach(['steadfast' => ['api_key', 'secret_key'], 'redx' => ['token'], 'pathao' => ['client_id', 'client_secret', 'username', 'password', 'store_id', 'sandbox']] as $p => $fields)
             <details class="border rounded-xl p-3" style="border-color:var(--line)" @if(!empty(array_filter((array) ($courier[$p] ?? [])))) open @endif><summary class="font-semibold cursor-pointer">{{ \App\Services\CourierService::PARTNERS[$p] }}</summary>
