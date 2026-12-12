@@ -231,8 +231,14 @@
     "file": "assets/tiro-bangla-latin-ext-400-normal-hEpVi6du.woff2",
     "src": "node_modules/@fontsource/tiro-bangla/files/tiro-bangla-latin-ext-400-normal.woff2"
   },
+  "node_modules/html5-qrcode/esm/index.js": {
+    "file": "assets/esm-KS_4dAVi.js",
+    "name": "esm",
+    "src": "node_modules/html5-qrcode/esm/index.js",
+    "isDynamicEntry": true
+  },
   "resources/css/app.css": {
-    "file": "assets/app-BSwfrKON.css",
+    "file": "assets/app-DbqFXM7v.css",
     "name": "app",
     "names": [
       "app.css"
@@ -301,9 +307,12 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DXqNjV4g.js",
+    "file": "assets/app-DLn7-fEa.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/html5-qrcode/esm/index.js"
+    ]
   }
 }
