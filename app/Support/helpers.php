@@ -135,3 +135,11 @@ if (! function_exists('t')) {
         return app()->getLocale() === 'en' ? $en : $bn;
     }
 }
+
+if (! function_exists('toEn')) {
+    /** Converts Bangla digits typed in inputs to English digits ("১২৫.৫০" -> "125.50"). */
+    function toEn($v)
+    {
+        return is_string($v) ? str_replace(['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', ','], ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ''], trim($v)) : $v;
+    }
+}

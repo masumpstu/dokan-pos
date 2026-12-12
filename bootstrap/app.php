@@ -19,6 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'perm' => \App\Http\Middleware\CheckPermission::class,
             'superadmin' => \App\Http\Middleware\SuperAdmin::class,
         ]);
+        // The shop must be resolved before route-model binding so bound models are scoped to it.
+        $middleware->prependToPriorityList(\Illuminate\Routing\Middleware\SubstituteBindings::class, \App\Http\Middleware\ResolveShop::class);
+        $middleware->prependToPriorityList(\Illuminate\Routing\Middleware\SubstituteBindings::class, \App\Http\Middleware\SuperAdmin::class);
         // Payment gateway webhooks post without a CSRF token.
         $middleware->validateCsrfTokens(except: ['payment/webhook/*', 'cron/*']);
         $middleware->redirectGuestsTo(fn () => route('login'));
